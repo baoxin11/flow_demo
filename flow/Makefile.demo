@@ -1,0 +1,24 @@
+#===============================================================================
+# Description: Makefile for flow demo
+# Revision: 1.0
+#===============================================================================
+PYTHON = /usr/bin/python3
+
+.PHONY: help prep run audit release
+
+target = help
+
+help:
+	@more ${DEMO_FLOW_DIR}/doc/help.txt
+
+prep:
+	@${PYTHON} ${DEMO_FLOW_DIR}/flow/mkrun.py -cfg ${CONFIG} -step prep
+
+run: prep
+	@${PYTHON} ${DEMO_FLOW_DIR}/flow/mkrun.py -cfg ${CONFIG} -step run
+
+audit: run
+	@${PYTHON} ${DEMO_FLOW_DIR}/flow/mkrun.py -cfg ${CONFIG} -step audit
+
+release: audit
+	@${PYTHON} ${DEMO_FLOW_DIR}/flow/mkrun.py -cfg ${CONFIG} -step release
